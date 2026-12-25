@@ -1,6 +1,6 @@
 # BelajarKu
 
-**Aplikasi Android native** · Kotlin + Jetpack Compose
+**Aplikasi native** · Android (Kotlin + Jetpack Compose) dan iPhone (SwiftUI)
 
 [Unduh APK 0.1.0 Alpha](https://github.com/yahyaandika0022-lang/BelajarKu/releases/download/v0.1.0-alpha/BelajarKu-debug.apk) · [Halaman rilis](https://github.com/yahyaandika0022-lang/BelajarKu/releases/tag/v0.1.0-alpha)
 
@@ -30,3 +30,11 @@ GitHub Actions juga memiliki workflow Android build yang menghasilkan artefak AP
 ## Pekerjaan berikutnya
 
 Sinkronisasi dan pemulihan Google, lampiran foto/PDF, notifikasi terjadwal, subtugas dan pengulangan, penguncian jurnal, ekspor PDF, draf otomatis, serta penyempurnaan tampilan masih perlu diimplementasikan.
+
+## Versi iPhone (iOS)
+
+Kode SwiftUI dan proyek Xcode berada di `ios/`. Buka `ios/BelajarKu.xcodeproj` di Xcode pada Mac, pilih scheme **BelajarKu** dan simulator iPhone dengan iOS 17 atau lebih baru.
+
+Fitur awal mencakup Home, Learning Tracker dan timer, Daily Journal, To-Do, pengaturan bahasa, dan penyimpanan lokal. Sinkronisasi Google, lampiran, notifikasi, subtugas, serta ekspor PDF belum tersedia.
+
+Workflow **iOS simulator build** memeriksa kompilasi untuk simulator. Instalasi di iPhone fisik memerlukan signing melalui akun Apple di Xcode. Distribusi ke pengguna lain dapat dilakukan melalui TestFlight atau App Store setelah konfigurasi dan persetujuan Apple. Build simulator tidak dapat dipasang sebagai IPA di iPhone.
