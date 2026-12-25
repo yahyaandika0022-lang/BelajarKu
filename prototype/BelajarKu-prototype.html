@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BelajarKu · Prototype</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e4e4e2;color:#171717;font:16px system-ui,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #777;outline-offset:2px}
+.shell{width:min(100%,470px);min-height:100vh;margin:auto;background:#f7f7f5;padding:26px 22px 32px}.status{display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:26px}.bar{display:flex;align-items:center;gap:12px;border-bottom:1px solid #d5d5d2;padding-bottom:18px;margin-bottom:24px}.bar h1{font-size:25px;letter-spacing:-1px;margin:0;flex:1}.iconbtn{border:1px solid #d5d5d2;background:white;border-radius:12px;width:42px;height:42px;font-size:22px}.brand{width:34px;height:34px}.bar svg{flex-shrink:0}h2{font-size:25px;letter-spacing:-.8px;margin:0 0 8px}h3{font-size:19px;margin:22px 0 12px}p{margin:5px 0 14px;color:#626262;font-size:14px;line-height:1.5}.card,.field{border:1px solid #d5d5d2;background:white;border-radius:15px;padding:16px;margin:10px 0}.menu{width:100%;display:flex;align-items:center;text-align:left;gap:14px;padding:14px}.tile{display:grid;place-items:center;background:#171717;color:white;border-radius:12px;width:54px;height:54px;font-size:25px;flex-shrink:0}.menu strong{font-size:18px}.menu p{margin:3px 0 0}.arrow{margin-left:auto;font-size:22px}.primary,.secondary,.chip{border:1px solid #d5d5d2;border-radius:11px;padding:12px 15px;background:white;font-weight:600}.primary,.selected{background:#171717!important;color:white!important;border-color:#171717!important}.wide{width:100%;margin:8px 0}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.row .chip{padding:10px 8px;white-space:nowrap}.muted{color:#626262;font-size:13px}.progress{height:9px;background:#e5e5e2;border-radius:8px;overflow:hidden;margin:14px 0}.progress i{display:block;height:100%;background:#171717}.bars{display:flex;align-items:end;height:100px;gap:8px}.barcol{flex:1;text-align:center;font-size:11px;color:#626262}.barcol i{display:block;background:#252525;border-radius:4px 4px 0 0;margin:0 auto 5px;width:65%}label{display:block;font-weight:650;font-size:14px;margin:16px 0 6px}input:not([type=checkbox]),textarea,select{width:100%;background:white;border:1px solid #cfcfcb;border-radius:10px;padding:12px;color:#171717;min-width:0}textarea{min-height:105px;resize:vertical}.small{font-size:13px;padding:8px 12px}.pill{border-radius:8px;background:#e8e8e5;padding:4px 8px;font-size:12px}.line{display:flex;justify-content:space-between;align-items:center;gap:9px}.record{cursor:pointer}.record b{font-size:17px}.record p{margin:5px 0 0}.moods button{font-size:25px;padding:8px 3px}.tabs{background:#e5e5e2;padding:4px;border-radius:12px}.tabs button{border:0;border-radius:8px;padding:9px}.notice{padding:10px 12px;background:#e9e9e6;border-radius:10px;font-size:13px;color:#444;margin:10px 0}.danger{color:#982d2d}.empty{text-align:center;padding:22px;color:#626262}.foot{margin-top:24px;border-top:1px solid #d5d5d2;padding-top:12px;color:#777;font-size:12px}button:disabled{opacity:.45;cursor:default}input[type=checkbox]{width:20px;height:20px;accent-color:#171717}.checkrow{display:flex;align-items:center;gap:9px;font-weight:400}.checkrow input{flex:none}button.link{border:0;background:none;text-decoration:underline;padding:5px;font-size:13px}.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.cal button{padding:8px 2px;border:1px solid #ddd;background:white;border-radius:8px}.cal small{color:#626262}.hidden{display:none!important}@media(min-width:600px){.shell{margin:24px auto;min-height:850px;border:1px solid #d0d0cd;border-radius:22px}}
+/* Shared motion and centered selection controls */
+.bar{position:relative}
+.bar h1{line-height:1.2}
+.shell{overflow:hidden}
+.menu,.primary,.secondary,.chip,.iconbtn,.pick-trigger{transition:transform .16s ease,background-color .18s ease,border-color .18s ease}
+button:active{transform:scale(.97)}
+.menu:hover,.pick-trigger:hover{border-color:#777}
+.menu .tile{transition:transform .2s ease}
+.menu:hover .tile{transform:scale(1.06)}
+.tabs,.moods{justify-content:center}
+.moods .chip{display:grid;place-items:center;min-height:48px}
+.chip.selected{animation:select-pop .22s ease}
+.home-intro{text-align:center;margin:28px 0 22px}
+.home-intro h2{font-size:29px}
+.shell.is-home .bar{justify-content:center}
+.shell.is-home .bar h1{flex:0}
+.shell.is-home .bar .iconbtn{position:absolute;right:0}
+.pick-trigger{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;background:#fff;border:1px solid #cfcfcb;border-radius:10px;padding:12px;text-align:left;min-height:47px}
+.pick-trigger .pick-chevron{color:#626262;font-size:17px}
+dialog.picker{width:min(360px,calc(100vw - 40px));max-height:85vh;overflow:auto;border:1px solid #bdbdb9;border-radius:20px;background:#f7f7f5;color:#171717;padding:22px}
+dialog.picker::backdrop{background:rgba(0,0,0,.45)}
+dialog.picker[open]{animation:dialog-in .2s ease-out}
+.picker-head{text-align:center;position:relative;margin:0 0 18px;padding:0 24px}
+.picker-head h2{font-size:21px;margin:0}
+.picker-close{position:absolute;right:0;top:-4px;border:1px solid #d5d5d2;background:white;border-radius:9px;width:32px;height:32px;font-size:20px}
+.picker-options{display:grid;gap:8px}
+.picker-option{width:100%;border:1px solid #d5d5d2;background:white;border-radius:11px;padding:13px;text-align:center;font-weight:600;transition:background .15s,transform .15s}
+.picker-actions{display:flex;gap:8px;margin-top:16px}
+.picker-actions button{flex:1}
+.file-trigger{display:flex;justify-content:center;align-items:center;gap:9px;width:100%;border:1px dashed #9d9d98;background:#fff;border-radius:12px;padding:14px;font-weight:650}
+.file-trigger svg,.picker-option svg{vertical-align:middle}
+.file-pill{display:inline-flex;align-items:center;gap:6px;margin:4px 4px 0 0;border-radius:8px;background:#e8e8e5;padding:5px 8px;font-size:12px;overflow-wrap:anywhere}
+.file-pill button{border:0;background:transparent;font-size:16px;padding:0 3px}
+.number-presets{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.picker-calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.picker-calendar button{border:1px solid #d5d5d2;background:white;border-radius:9px;min-height:34px;padding:4px 0;font-size:14px}
+.picker-calendar small{font-size:11px;color:#626262;padding:5px 0}
+.calendar-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;text-align:center}
+.calendar-head button{border:1px solid #d5d5d2;background:white;border-radius:9px;width:34px;height:34px;font-size:20px}
+@keyframes dialog-in{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes select-pop{50%{transform:scale(1.035)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body><main class="shell"><div class="status"><span>9:41</span><span>● ● ▰</span></div><div id="app"></div><div class="foot" id="foot"></div></main>
+<script>
+const app=document.getElementById('app');
+const today=()=>{let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dateLabel=x=>{if(!x)return '';let d=new Date(x+'T12:00:00');return d.toLocaleDateString(lang()==='id'?'id-ID':'en-US',{month:'short',day:'numeric',year:'numeric'})};
+let state={sessions:[],journals:[],tasks:[],materials:[],teachers:[],studyCats:[],taskCats:[],settings:{lang:'en',goal:60,week:'Sunday',studyReminder:'19:00',journalReminder:'21:00',auto:false},dayOff:''};
+try{let saved=JSON.parse(localStorage.getItem('belajarku-demo-v1')||'null');if(saved)state={...state,...saved,settings:{...state.settings,...saved.settings}}}catch(e){}
+const persist=()=>{try{localStorage.setItem('belajarku-demo-v1',JSON.stringify(state))}catch(e){alert('Penyimpanan browser penuh.')}};
+const lang=()=>state.settings.lang;
+const tr=(en,id)=>lang()==='id'?id:en;
+let page='home',backPage='home',editId='',mood='',mode='simple',view='list',query='',filter='All',sort='date',month=today().slice(0,7),selectedDay='',timer={elapsed:0,start:0},draft={};
+const names=()=>({home:'BelajarKu',study:'Learning Tracker',journal:'Daily Journal',tasks:'To-Do',settings:'Settings',session:'New Session',entry:'Write Entry',task:'New Task'});
+const title=k=>{let n=names();if(lang()==='id')Object.assign(n,{study:'Pelacak Belajar',journal:'Jurnal Harian',tasks:'Tugas',settings:'Pengaturan',session:'Sesi Baru',entry:'Tulis Jurnal',task:'Tugas Baru'});return n[k]||k};
+const book='<svg class="brand" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6Q10 3 18 9Q26 3 34 6V29Q26 25 18 32Q10 25 2 29Z M18 9V32"/></svg>';
+function bar(k){return '<div class="bar">'+(k==='home'?book:'<button class="iconbtn" data-act="back" aria-label="Back">←</button>')+'<h1>'+title(k)+'</h1>'+(k==='home'?'<button class="iconbtn" data-go="settings" aria-label="Settings">⚙</button>':'')+'</div>'}
+const go=(k)=>{page=k;query='';filter='All';selectedDay='';render();if(app.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)app.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}],{duration:220,easing:'ease-out'})};
+function menu(k,icon,desc){const paths={study:'<path d="M3 6Q9 3 16 8Q23 3 29 6V25Q23 22 16 28Q9 22 3 25Z M16 8V28"/>',journal:'<rect x="6" y="3" width="22" height="27" rx="3"/><path d="M11 3V30M15 10H24M15 16H24M15 22H21"/>',tasks:'<rect x="4" y="4" width="24" height="24" rx="5"/><path d="m9 16 5 5 10-12"/>'};return '<button class="card menu" data-go="'+k+'"><span class="tile"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths[k]+'</svg></span><span><strong>'+title(k)+'</strong><p>'+desc+'</p></span><span class="arrow">›</span></button>'}
+function home(){return '<div class="home-intro"><h2>'+tr('Choose a feature','Pilih fitur')+'</h2><p>'+tr('Your learning and daily life, organized.','Belajar dan kegiatan harianmu.')+'</p></div>'+menu('study','▤',tr('Track your study sessions','Catat sesi belajar'))+menu('journal','✎',tr('Write and reflect','Tulis jurnal harian'))+menu('tasks','✓',tr('Manage your tasks','Kelola tugas'))}
+function btn(label,act,cls='secondary'){return '<button type="button" class="'+cls+'" data-act="'+act+'">'+label+'</button>'}
+function openForm(k,id=''){editId=id;backPage=page;let arr=k==='session'?state.sessions:k==='entry'?state.journals:state.tasks;let item=arr.find(x=>x.id===id)||{};draft={...item};mood=item.mood||'';mode=item.mode||'simple';go(k)}
+function record(x,kind,body){return '<div class="card record" data-edit="'+kind+'" data-id="'+x.id+'">'+body+'</div>'}
+function weekly(){let end=new Date(today()+'T12:00:00');let start=new Date(end);let offset=state.settings.week==='Sunday'?start.getDay():(start.getDay()+6)%7;start.setDate(start.getDate()-offset);let days=[];for(let i=0;i<7;i++){let d=new Date(start);d.setDate(d.getDate()+i);let key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');days.push({key,label:d.toLocaleDateString(lang()==='id'?'id-ID':'en-US',{weekday:'short'}),min:state.sessions.filter(s=>s.date===key).reduce((a,b)=>a+Number(b.minutes||0),0)})}return days}
+function study(){let mins=state.sessions.filter(s=>s.date===today()).reduce((a,b)=>a+Number(b.minutes),0);let goal=state.settings.goal;let days=weekly(),max=Math.max(60,...days.map(d=>d.min));let list=state.sessions.slice().sort((a,b)=>b.date.localeCompare(a.date)).filter(s=>(s.name+' '+s.teacher+' '+s.category).toLowerCase().includes(query.toLowerCase()));return '<div class="muted">'+tr("Today's progress","Progres hari ini")+'</div><div class="card"><div class="line"><b>'+mins+' / '+goal+' min</b><span class="pill">'+Math.round(mins/goal*100)+'%</span></div><div class="progress"><i style="width:'+Math.min(100,mins/goal*100)+'%"></i></div></div>'+
+(!timer.start&&!timer.elapsed?btn(tr('▶ Start Timer','▶ Mulai Timer'),'timer-start','primary wide'): '<div class="card"><div class="line"><b id="clock">00:00</b><span class="pill">'+tr('Study timer','Timer belajar')+'</span></div><div class="row">'+btn(timer.start?tr('Pause','Jeda'):tr('Resume','Lanjut'),'timer-toggle')+btn('Stop','timer-stop','primary')+'</div></div>')+
+'<div class="row">'+btn('+ '+title('session'),'new-session')+btn(state.dayOff===today()?tr('Undo Day Off','Batal Libur'):'Day Off','dayoff')+'</div><h3>'+tr('Weekly Progress','Progres Mingguan')+'</h3><div class="card"><div class="bars">'+days.map(d=>'<div class="barcol" title="'+d.min+' min"><i style="height:'+Math.max(3,d.min/max*76)+'px"></i>'+esc(d.label)+'</div>').join('')+'</div></div>'+
+'<h3>'+tr('Weekly Summary','Rangkuman Mingguan')+'</h3><div class="card">'+(state.sessions.filter(s=>days.some(d=>d.key===s.date)).map(s=>'<p><b>'+esc(s.name)+'</b> · '+esc(s.learned||'—')+'</p>').join('')||'<p>—</p>')+'</div><h3>History</h3>'+search(tr('Search materials','Cari materi'))+ (list.map(s=>record(s,'session','<b>'+esc(s.name)+'</b><p>'+esc(dateLabel(s.date))+' · '+s.minutes+' min · '+esc(s.teacher||'—')+'</p>')).join('')||empty())+btn(tr('Weekly PDF / Print','PDF Mingguan / Cetak'),'print','secondary wide')}
+function empty(){return '<div class="empty">'+tr('No entries yet.','Belum ada catatan.')+'</div>'}
+function search(placeholder){return '<input id="search" placeholder="'+placeholder+'" value="'+esc(query)+'" aria-label="Search">'}
+function tabs(){return '<div class="row tabs">'+['list','calendar'].map(v=>'<button class="'+(view===v?'selected':'')+'" data-view="'+v+'">'+(v==='list'?'List':'Calendar')+'</button>').join('')+'</div>'}
+function calendar(items){let [y,m]=month.split('-').map(Number),first=new Date(y,m-1,1).getDay(),count=new Date(y,m,0).getDate();let cells=['S','M','T','W','T','F','S'].map(n=>'<small>'+n+'</small>').join('')+Array(first).fill('<span></span>').join('');for(let i=1;i<=count;i++){let k=month+'-'+String(i).padStart(2,'0');cells+='<button data-day="'+k+'" class="'+(selectedDay===k?'selected':'')+'">'+i+(items.some(x=>x.date===k)?' ·':'')+'</button>'}return '<div class="card"><div class="line">'+btn('‹','prev-month','small secondary')+'<b>'+esc(month)+'</b>'+btn('›','next-month','small secondary')+'</div><div class="cal">'+cells+'</div></div>'}
+function journal(){let items=state.journals.slice().sort((a,b)=>b.date.localeCompare(a.date)).filter(j=>(j.title+' '+j.text).toLowerCase().includes(query.toLowerCase())&& (filter!=='Favorites'||j.favorite)&&(!selectedDay||view!=='calendar'||j.date===selectedDay));return btn('+ '+title('entry'),'new-entry','primary wide')+'<h3>Journal History</h3>'+tabs()+(view==='calendar'?calendar(state.journals):'')+search(tr('Search journal','Cari jurnal'))+'<div class="row">'+btn(filter==='Favorites'?'★ Favorites':'☆ Favorites','favorites','secondary small')+'</div>'+ (items.map(j=>record(j,'entry','<div class="line"><b>'+esc(j.title||dateLabel(j.date))+'</b><span>'+esc(j.mood||'')+(j.favorite?' ★':'')+'</span></div><p>'+esc(dateLabel(j.date))+' · '+esc((j.text||'').slice(0,70))+'</p>')).join('')||empty())}
+function tasks(){let items=state.tasks.slice().filter(t=>(t.name+' '+t.category).toLowerCase().includes(query.toLowerCase())&&(!selectedDay||view!=='calendar'||t.date===selectedDay)).sort((a,b)=>sort==='priority'?['High','Medium','Low'].indexOf(a.priority)-['High','Medium','Low'].indexOf(b.priority):a.date.localeCompare(b.date));let group=t=>'<div class="card"><div class="line"><input type="checkbox" data-complete="'+t.id+'" '+(t.status==='Completed'?'checked':'')+' aria-label="Complete"><button class="link" data-edit="task" data-id="'+t.id+'"><b>'+esc(t.name)+'</b></button><span class="pill">'+esc(t.priority)+'</span></div><p>'+esc(dateLabel(t.date))+' · '+esc(t.status)+(t.date<today()&&t.status!=='Completed'?' · Overdue':'')+'</p>'+(t.subs?.length?'<div class="progress"><i style="width:'+t.subs.filter(s=>s.done).length/t.subs.length*100+'%"></i></div>':'')+'</div>';
+return btn('+ '+title('task'),'new-task','primary wide')+tabs()+(view==='calendar'?calendar(state.tasks):'')+search(tr('Search tasks','Cari tugas'))+'<div class="row">'+btn('Date','sort-date','small '+(sort==='date'?'primary':'secondary'))+btn('Priority','sort-priority','small '+(sort==='priority'?'primary':'secondary'))+'</div><h3>Active Tasks</h3>'+ (items.filter(t=>t.status!=='Completed').map(group).join('')||empty())+'<h3>Completed</h3>'+ (items.filter(t=>t.status==='Completed').map(group).join('')||empty())}
+function field(label,id,value='',type='text',extra=''){return '<label for="'+id+'">'+label+'</label><input id="'+id+'" name="'+id+'" type="'+type+'" value="'+esc(value)+'" '+extra+'>'}
+function selectField(label,id,values,value){return '<label for="'+id+'">'+label+'</label><select id="'+id+'" name="'+id+'">'+values.map(v=>'<option '+(v===value?'selected':'')+' value="'+esc(v)+'">'+esc(v)+'</option>').join('')+'</select>'}
+function suggest(label,id,value,values){return field(label,id,value,'text','list="'+id+'-list"')+'<datalist id="'+id+'-list">'+values.map(v=>'<option value="'+esc(v)+'"></option>').join('')+'</datalist>'}
+function category(values,value){return selectField('Category','category',['',...values],value||'')+btn('+ Add Category','add-category','link')}
+function area(label,id,value){return '<label for="'+id+'">'+label+'</label><textarea id="'+id+'" name="'+id+'">'+esc(value)+'</textarea>'}
+function chips(vals,selected,act){return '<div class="row">'+vals.map(v=>'<button type="button" class="chip '+(selected===v?'selected':'')+'" data-chip="'+esc(v)+'" data-group="'+act+'">'+esc(v)+'</button>').join('')+'</div>'}
+function form(){let d=draft;let content='';
+if(page==='session'){content=suggest('Study Material','name',d.name,state.materials)+suggest('Teacher','teacher',d.teacher,state.teachers)+field('Date','date',d.date||today(),'date','required max="'+today()+'"')+field('Duration (minutes)','minutes',d.minutes||timer.pending||30,'number','min="1" required')+category(state.studyCats,d.category)+area('What I Learned','learned',d.learned)}
+if(page==='entry'){content='<div class="row tabs"><button type="button" data-mode="simple" class="'+(mode==='simple'?'selected':'')+'">Simple</button><button type="button" data-mode="structured" class="'+(mode==='structured'?'selected':'')+'">Structured</button></div>'+field('Date','date',d.date||today(),'date','required max="'+today()+'"')+field('Title (optional)','title',d.title)+
+'<label>Mood *</label><div class="row moods">'+['😄','🙂','😐','😔','😡'].map(v=>'<button type="button" class="chip '+(mood===v?'selected':'')+'" data-mood="'+v+'">'+v+'</button>').join('')+'</div>'+
+(mode==='simple'?area('Journal','text',d.text):area('What happened today?','happened',d.happened)+area('What did I learn?','learned',d.learned)+area('What am I grateful for?','grateful',d.grateful))+
+'<div class="muted" id="words">Draft autosave</div><label class="checkrow"><input name="favorite" type="checkbox" '+(d.favorite?'checked':'')+'> Favorite</label>'; }
+if(page==='task'){content=field('Task Name','name',d.name,'text','required')+field('Due Date','date',d.date||today(),'date','required')+field('Due Time','time',d.time||'17:00','time')+'<label>Priority</label>'+chips(['Low','Medium','High'],d.priority||'Medium','priority')+selectField('Status','status',['To Do','In Progress','Completed'],d.status||'To Do')+category(state.taskCats,d.category)+area('Description','description',d.description)+
+'<label>Subtasks</label><div id="subs">'+(d.subs||[]).map(s=>'<label class="checkrow"><input type="checkbox" data-subdone="'+esc(s.id)+'" '+(s.done?'checked':'')+'>'+esc(s.name)+' <button type="button" class="link" data-remove-sub="'+esc(s.id)+'">×</button></label>').join('')+'</div><div class="row"><input id="subname" placeholder="Subtask"><button type="button" class="secondary small" data-act="add-sub">Add</button></div>'+
+selectField('Repeat','repeat',['None','Daily','Weekly','Monthly'],d.repeat||'None')+field('Reminder time','reminder',d.reminder||'','time');}
+let key=page+'-attachments';return '<form id="editor">'+content+'<label>Attachments (preview)</label><input type="file" multiple accept="'+(page==='entry'?'image/*':'image/*,application/pdf')+'" id="files"><p class="muted">'+tr('Files are shown as names in this prototype.','Prototype menyimpan nama file saja.')+'</p><div id="filelist">'+(d.files||[]).map(f=>'<span class="pill">'+esc(f)+'</span> ').join('')+'</div><button class="primary wide" type="submit">'+tr('Save','Simpan')+'</button>'+(editId?btn(tr('Delete','Hapus'),'delete','secondary wide danger'):'')+'</form>'}
+function settings(){let s=state.settings;return '<form id="settings-form">'+selectField('Language','lang',['English','Bahasa Indonesia'],lang()==='id'?'Bahasa Indonesia':'English')+field('Daily Study Goal (minutes)','goal',s.goal,'number','min="1" required')+selectField('Week Start Day','week',['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],s.week)+field('Study Reminder','studyReminder',s.studyReminder,'time')+field('Journal Reminder','journalReminder',s.journalReminder,'time')+'<label class="checkrow"><input type="checkbox" name="auto" '+(s.auto?'checked':'')+'> Complete task when all subtasks finish</label><button class="primary wide">Save Settings</button></form><div class="notice">Google sync, notifications, journal lock and PDF export need the Android implementation. This demo stores data in this browser.</div>'+btn('Reset demo data','reset','secondary wide danger')}
+const translations={
+ 'History':'Riwayat','Journal History':'Riwayat Jurnal','Active Tasks':'Tugas Aktif','Completed':'Selesai','To Do':'Belum Mulai','In Progress':'Sedang Dikerjakan',
+ 'List':'Daftar','Calendar':'Kalender','Favorites':'Favorit','Favorite':'Favorit','Date':'Tanggal','Priority':'Prioritas','Filter':'Filter','Sort':'Urutkan',
+ 'Study Material':'Materi Belajar','Teacher':'Pengajar','Duration (minutes)':'Durasi (menit)','Category':'Kategori','What I Learned':'Yang Kupelajari',
+ 'Task Name':'Nama Tugas','Due Date':'Tanggal Tenggat','Due Time':'Jam Tenggat','Status':'Status','Description':'Deskripsi','Subtasks':'Subtugas',
+ 'Repeat':'Pengulangan','Reminder time':'Jam Pengingat','Attachments (preview)':'Lampiran (pratinjau)',
+ 'Simple':'Sederhana','Structured':'Terstruktur','Title (optional)':'Judul (opsional)','Mood *':'Suasana hati *','Journal':'Jurnal',
+ 'What happened today?':'Apa yang terjadi hari ini?','What did I learn?':'Apa yang kupelajari?','What am I grateful for?':'Apa yang kusyukuri?',
+ 'Language':'Bahasa','Daily Study Goal (minutes)':'Target Belajar Harian (menit)','Week Start Day':'Awal Minggu','Study Reminder':'Pengingat Belajar',
+ 'Journal Reminder':'Pengingat Jurnal','Save Settings':'Simpan Pengaturan','Reset demo data':'Reset data demo','English':'English',
+ 'Low':'Rendah','Medium':'Sedang','High':'Tinggi','None':'Tidak ada','Daily':'Harian','Weekly':'Mingguan','Monthly':'Bulanan',
+ 'Sunday':'Minggu','Monday':'Senin','Tuesday':'Selasa','Wednesday':'Rabu','Thursday':'Kamis','Friday':'Jumat','Saturday':'Sabtu',
+ '+ Add Category':'+ Tambah Kategori','Add':'Tambah','Overdue':'Lewat Tenggat',
+ 'Complete task when all subtasks finish':'Selesaikan tugas saat semua subtugas selesai'
+};
+function localize(){if(lang()!=='id')return;let walker=document.createTreeWalker(app,NodeFilter.SHOW_TEXT),node;while(node=walker.nextNode()){let key=node.nodeValue.trim();if(translations[key])node.nodeValue=node.nodeValue.replace(key,translations[key])}
+app.querySelectorAll('option').forEach(o=>{if(!o.hasAttribute('value'))o.value=o.textContent;let key=o.value;if(translations[key])o.textContent=translations[key]});
+app.querySelectorAll('[placeholder]').forEach(el=>{let p=el.placeholder;el.placeholder=({'Search material':'Cari materi','Subtask':'Subtugas'})[p]||p})}
+function enhancePickers(){
+  app.querySelectorAll('select,input[type=date],input[type=time],input[type=number]').forEach(input=>{
+    const label=input.labels?.[0]?.textContent||input.name||tr('Choose','Pilih');
+    const trigger=document.createElement('button');trigger.type='button';trigger.className='pick-trigger';
+    const valueText=()=>input.tagName==='SELECT'?(input.selectedOptions[0]?.textContent||tr('Select','Pilih')):
+      input.type==='date'&&input.value?dateLabel(input.value):input.value||tr('Select','Pilih');
+    const refresh=()=>{trigger.replaceChildren();let text=document.createElement('span');text.textContent=valueText();let chevron=document.createElement('span');chevron.className='pick-chevron';chevron.textContent='⌄';trigger.append(text,chevron)};
+    input.classList.add('hidden');input.after(trigger);refresh();
+    trigger.addEventListener('click',()=>{
+      const dialog=document.createElement('dialog');dialog.className='picker';
+      const head=document.createElement('div');head.className='picker-head';
+      const title=document.createElement('h2');title.textContent=label;
+      const close=document.createElement('button');close.type='button';close.className='picker-close';close.textContent='×';close.setAttribute('aria-label',tr('Close','Tutup'));close.onclick=()=>dialog.close();
+      head.append(title,close);dialog.append(head);
+      const finish=value=>{input.value=value;input.dispatchEvent(new Event('input',{bubbles:true}));input.dispatchEvent(new Event('change',{bubbles:true}));refresh();dialog.close()};
+      if(input.tagName==='SELECT'){
+        const list=document.createElement('div');list.className='picker-options';
+        Array.from(input.options).forEach(o=>{let b=document.createElement('button');b.type='button';b.className='picker-option '+(o.value===input.value?'selected':'');b.textContent=o.textContent||'—';b.onclick=()=>finish(o.value);list.append(b)});
+        dialog.append(list);
+      }else if(input.type==='date'){
+        let chosen=input.value||today(),shown=chosen.slice(0,7);
+        const calendar=document.createElement('div');
+        const draw=()=>{
+          calendar.replaceChildren();
+          let [y,m]=shown.split('-').map(Number),first=new Date(y,m-1,1).getDay(),count=new Date(y,m,0).getDate();
+          let head=document.createElement('div');head.className='calendar-head';
+          const move=delta=>{let d=new Date(y,m-1+delta,1);shown=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');draw()};
+          let prev=document.createElement('button'),next=document.createElement('button'),name=document.createElement('b');
+          prev.type=next.type='button';prev.textContent='‹';next.textContent='›';
+          prev.setAttribute('aria-label',tr('Previous month','Bulan sebelumnya'));next.setAttribute('aria-label',tr('Next month','Bulan berikutnya'));
+          prev.onclick=()=>move(-1);next.onclick=()=>move(1);
+          name.textContent=new Date(y,m-1,1).toLocaleDateString(lang()==='id'?'id-ID':'en-US',{month:'long',year:'numeric'});
+          head.append(prev,name,next);calendar.append(head);
+          let grid=document.createElement('div');grid.className='picker-calendar';
+          (lang()==='id'?['Min','Sen','Sel','Rab','Kam','Jum','Sab']:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']).forEach(s=>{let x=document.createElement('small');x.textContent=s;grid.append(x)});
+          for(let i=0;i<first;i++)grid.append(document.createElement('span'));
+          for(let i=1;i<=count;i++){
+            let key=shown+'-'+String(i).padStart(2,'0'),b=document.createElement('button');b.type='button';b.textContent=i;
+            b.disabled=!!((input.min&&key<input.min)||(input.max&&key>input.max));
+            if(key===chosen)b.className='selected';
+            b.setAttribute('aria-pressed',String(key===chosen));b.onclick=()=>{chosen=key;draw()};grid.append(b);
+          }
+          calendar.append(grid);
+        };
+        draw();dialog.append(calendar);
+        let actions=document.createElement('div');actions.className='picker-actions';
+        let cancel=document.createElement('button'),apply=document.createElement('button');cancel.type=apply.type='button';
+        cancel.className='secondary';apply.className='primary';cancel.textContent=tr('Cancel','Batal');apply.textContent=tr('Apply','Pilih');
+        cancel.onclick=()=>dialog.close();apply.onclick=()=>finish(chosen);actions.append(cancel,apply);dialog.append(actions);
+      }else{
+        const control=document.createElement('input');control.type=input.type;control.value=input.value;
+        if(input.min)control.min=input.min;if(input.max)control.max=input.max;
+        control.setAttribute('aria-label',label);
+        if(input.type==='number'){
+          const presets=document.createElement('div');presets.className='number-presets';
+          [15,30,45,60,90,120].forEach(n=>{let b=document.createElement('button');b.type='button';b.className='chip';b.textContent=n+' min';b.onclick=()=>{control.value=n;presets.querySelectorAll('button').forEach(x=>x.classList.remove('selected'));b.classList.add('selected')};presets.append(b)});
+          dialog.append(presets);
+        }
+        dialog.append(control);
+        const actions=document.createElement('div');actions.className='picker-actions';
+        const cancel=document.createElement('button');cancel.type='button';cancel.className='secondary';cancel.textContent=tr('Cancel','Batal');cancel.onclick=()=>dialog.close();
+        const apply=document.createElement('button');apply.type='button';apply.className='primary';apply.textContent=tr('Apply','Pilih');apply.onclick=()=>{if(control.value&&control.reportValidity())finish(control.value)};
+        actions.append(cancel,apply);dialog.append(actions);
+      }
+      dialog.addEventListener('click',e=>{if(e.target===dialog){let r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
+      dialog.addEventListener('close',()=>{dialog.remove();trigger.focus()},{once:true});
+      document.body.append(dialog);dialog.showModal();
+    });
+  });
+}
+function showFiles(){
+  let list=document.getElementById('filelist');if(!list)return;
+  list.replaceChildren();
+  (draft.files||[]).forEach((name,index)=>{
+    let pill=document.createElement('span');pill.className='file-pill';
+    let text=document.createElement('span');text.textContent=name;
+    let remove=document.createElement('button');remove.type='button';remove.textContent='×';remove.setAttribute('aria-label',tr('Remove file','Hapus file'));
+    remove.onclick=()=>{draft.files.splice(index,1);showFiles()};pill.append(text,remove);list.append(pill);
+  });
+}
+function enhanceFiles(){
+  const original=document.getElementById('files');if(!original)return;
+  original.classList.add('hidden');
+  const trigger=document.createElement('button');trigger.type='button';trigger.className='file-trigger';
+  const clip='<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 12 7-7a4 4 0 0 1 6 6L11 21a6 6 0 0 1-8-8L14 2"/><path d="m7 14 9-9a2 2 0 0 1 3 3l-9 9a2 2 0 0 1-3-3"/></svg>';
+  trigger.innerHTML=clip;let label=document.createElement('span');label.textContent=tr('Choose File','Pilih File');trigger.append(label);original.after(trigger);
+  trigger.onclick=()=>{
+    let dialog=document.createElement('dialog');dialog.className='picker';
+    let head=document.createElement('div');head.className='picker-head';let title=document.createElement('h2');title.textContent=tr('Choose Attachment','Pilih Lampiran');
+    let close=document.createElement('button');close.type='button';close.className='picker-close';close.textContent='×';close.setAttribute('aria-label',tr('Close','Tutup'));close.onclick=()=>dialog.close();head.append(title,close);dialog.append(head);
+    let options=document.createElement('div');options.className='picker-options';
+    let choices=[
+      [tr('Camera','Kamera'),'image/*','environment'],
+      [tr('Photo Gallery','Galeri Foto'),'image/*','']
+    ];
+    if(page!=='entry')choices.push(['PDF','application/pdf','']);
+    choices.forEach(([name,accept,captureMode])=>{
+      let button=document.createElement('button');button.type='button';button.className='picker-option';button.textContent=name;
+      button.onclick=()=>{
+        let file=document.createElement('input');file.type='file';file.accept=accept;file.className='hidden';
+        file.multiple=!captureMode;if(captureMode)file.setAttribute('capture',captureMode);
+        document.body.append(file);
+        file.onchange=()=>{draft.files=[...(draft.files||[]),...Array.from(file.files).map(f=>f.name)];showFiles();file.remove()};
+        file.addEventListener('cancel',()=>file.remove(),{once:true});
+        dialog.close();file.click();
+      };options.append(button);
+    });
+    dialog.append(options);dialog.addEventListener('close',()=>{dialog.remove();trigger.focus()},{once:true});document.body.append(dialog);dialog.showModal();
+  };
+  showFiles();
+}
+function render(){document.documentElement.lang=lang();document.querySelector('.shell')?.classList.toggle('is-home',page==='home');let body=page==='home'?home():page==='study'?study():page==='journal'?journal():page==='tasks'?tasks():page==='settings'?settings():form();app.innerHTML=bar(page)+body;localize();enhancePickers();enhanceFiles();document.getElementById('foot').textContent=tr('BelajarKu · Interactive prototype · Local browser storage','BelajarKu · Prototype interaktif · Penyimpanan browser lokal');if(page==='entry')wordCount();updateClock()}
+function wordCount(){let el=document.getElementById('words'),f=document.getElementById('editor');if(!el||!f)return;let text=['text','happened','learned','grateful'].map(k=>f.elements[k]?.value||'').join(' ').trim();el.textContent=(text?text.split(/\s+/).length:0)+' words · Draft saved'}
+function capture(){let f=document.getElementById('editor');if(!f)return;let data=Object.fromEntries(new FormData(f));delete data[''];delete data.files;draft={...draft,...data};if(page==='entry')draft.favorite=f.elements.favorite.checked}
+function updateClock(){let el=document.getElementById('clock');if(!el)return;let sec=Math.floor((timer.elapsed+(timer.start?Date.now()-timer.start:0))/1000);el.textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')}
+setInterval(updateClock,500);
+function remember(arr,v){v=(v||'').trim();if(v&&!arr.includes(v))arr.push(v)}
+function returnFromForm(){go(backPage||'home')}
+document.addEventListener('click',e=>{let b=e.target.closest('button,[data-go], [data-edit]');if(!b)return;let d=b.dataset;
+if(d.go){go(d.go);return}
+if(d.edit){openForm(d.edit,d.id);return}
+if(d.view){view=d.view;selectedDay='';render();return}
+if(d.day){selectedDay=selectedDay===d.day?'':d.day;render();return}
+if(d.mode){capture();mode=d.mode;render();return}
+if(d.mood){capture();mood=d.mood;render();return}
+if(d.chip){capture();draft[d.group]=d.chip;render();return}
+if(d.removeSub){capture();draft.subs=draft.subs.filter(s=>s.id!==d.removeSub);render();return}
+switch(d.act){
+case 'back':if(['session','entry','task'].includes(page))returnFromForm();else go('home');break;
+case 'new-session':openForm('session');break;case 'new-entry':openForm('entry');break;case 'new-task':openForm('task');break;
+case 'timer-start':timer={elapsed:0,start:Date.now()};render();break;
+case 'timer-toggle':if(timer.start){timer.elapsed+=Date.now()-timer.start;timer.start=0}else timer.start=Date.now();render();break;
+case 'timer-stop':{let ms=timer.elapsed+(timer.start?Date.now()-timer.start:0);timer={elapsed:0,start:0,pending:Math.max(1,Math.ceil(ms/60000))};openForm('session');break}
+case 'dayoff':state.dayOff=state.dayOff===today()?'':today();persist();render();break;
+case 'favorites':filter=filter==='Favorites'?'All':'Favorites';render();break;
+case 'sort-date':sort='date';render();break;case 'sort-priority':sort='priority';render();break;
+case 'prev-month':case 'next-month':{let d=new Date(month+'-01T12:00:00');d.setMonth(d.getMonth()+(dAct(b)==='prev-month'?-1:1));month=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');selectedDay='';render();break}
+case 'add-category':{capture();let n=prompt(tr('New category name','Nama kategori baru'));if(n&&n.trim()){let a=page==='session'?state.studyCats:state.taskCats;remember(a,n);draft.category=n.trim();persist()}render();break}
+case 'add-sub':{capture();let n=document.getElementById('subname').value.trim();if(n){draft.subs=draft.subs||[];draft.subs.push({id:uid(),name:n,done:false})}render();break}
+case 'delete':{if(!confirm(tr('Delete this entry?','Hapus data ini?')))break;let key=page==='session'?'sessions':page==='entry'?'journals':'tasks';state[key]=state[key].filter(x=>x.id!==editId);persist();returnFromForm();break}
+case 'print':window.print();break;
+case 'reset':if(confirm('Reset all prototype data?')){localStorage.removeItem('belajarku-demo-v1');location.reload()}break;
+}});
+function dAct(b){return b.dataset.act}
+document.addEventListener('input',e=>{if(e.target.id==='search'){query=e.target.value;let pos=e.target.selectionStart;render();let el=document.getElementById('search');if(el){el.focus();el.setSelectionRange(pos,pos)}}else if(e.target.closest('#editor')){capture();if(page==='entry'){wordCount();try{localStorage.setItem('belajarku-draft',JSON.stringify({draft,mood,mode}))}catch(err){}}}});
+document.addEventListener('change',e=>{let d=e.target.dataset;if(d.complete){let t=state.tasks.find(x=>x.id===d.complete);t.status=e.target.checked?'Completed':'To Do';persist();render()}if(d.subdone){capture();let s=draft.subs.find(x=>x.id===d.subdone);s.done=e.target.checked}if(e.target.id==='files'){draft.files=[...(draft.files||[]),...Array.from(e.target.files).map(f=>f.name)];document.getElementById('filelist').innerHTML=draft.files.map(f=>'<span class="pill">'+esc(f)+'</span> ').join('')}});
+document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='settings-form'){let f=new FormData(e.target);state.settings={...state.settings,...Object.fromEntries(f),lang:f.get('lang')==='English'?'en':'id',goal:Number(f.get('goal')),auto:f.has('auto')};persist();go('home');return}
+if(e.target.id!=='editor')return;capture();if(page==='entry'&&!mood){alert(tr('Choose a mood first.','Pilih mood dahulu.'));return}
+let item={...draft,id:editId||uid()};let key=page==='session'?'sessions':page==='entry'?'journals':'tasks';
+if(page==='session'){item.minutes=Number(item.minutes);remember(state.materials,item.name);remember(state.teachers,item.teacher);timer.pending=0}
+if(page==='entry'){item.mood=mood;item.mode=mode;item.title=item.title||dateLabel(item.date);item.text=mode==='structured'?[item.happened,item.learned,item.grateful].filter(Boolean).join('\n'):item.text;localStorage.removeItem('belajarku-draft')}
+let idx=state[key].findIndex(x=>x.id===item.id);if(idx<0)state[key].push(item);else state[key][idx]=item;persist();returnFromForm()});
+try{let saved=JSON.parse(localStorage.getItem('belajarku-draft')||'null');if(saved&&saved.draft){let resume=confirm(tr('Resume saved journal draft?','Lanjutkan draf jurnal?'));if(resume){page='entry';backPage='journal';draft=saved.draft;mood=saved.mood;mode=saved.mode||'simple'}else localStorage.removeItem('belajarku-draft')}}catch(e){}
+render();
+</script>
+</body>
+</html>
