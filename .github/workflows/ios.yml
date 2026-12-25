@@ -1,0 +1,14 @@
+name: iOS simulator build
+on:
+  push:
+    paths: ['ios/**', '.github/workflows/ios.yml']
+  pull_request:
+    paths: ['ios/**', '.github/workflows/ios.yml']
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build for iPhone Simulator
+        run: xcodebuild -project ios/BelajarKu.xcodeproj -scheme BelajarKu -sdk iphonesimulator -configuration Debug -derivedDataPath "$RUNNER_TEMP/BelajarKu" CODE_SIGNING_ALLOWED=NO build
