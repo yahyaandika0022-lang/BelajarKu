@@ -1,5 +1,11 @@
 # BelajarKu
 
+**Aplikasi Android native** · Kotlin + Jetpack Compose
+
+[Unduh APK 0.1.0 Alpha](https://github.com/yahyaandika0022-lang/BelajarKu/releases/download/v0.1.0-alpha/BelajarKu-debug.apk) · [Halaman rilis](https://github.com/yahyaandika0022-lang/BelajarKu/releases/tag/v0.1.0-alpha)
+
+> APK alpha ditujukan untuk pengujian. Akses unduhan mengikuti visibilitas repositori.
+
 BelajarKu adalah aplikasi Android native berbasis Kotlin dan Jetpack Compose. Folder `prototype/` menyimpan rancangan HTML terdahulu sebagai referensi visual. Aplikasi Android berada di `app/`.
 
 ## Fitur versi awal
